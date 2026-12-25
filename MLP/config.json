@@ -1,0 +1,56 @@
+{
+  "model_version": "BP_E1_MLP_A_train_20261218",
+  "reference_model_version": "BP_product_efold_20261217",
+  "seed": 20261101,
+  "external_engineering_inputs": [
+    "P0_Pa",
+    "h0_J_kg",
+    "D_m",
+    "L_m",
+    "K_entry",
+    "epsilon_m"
+  ],
+  "internal_features": [
+    "P0_Pa",
+    "h0_J_kg",
+    "D_m",
+    "L_m",
+    "K_entry",
+    "epsilon_m"
+  ],
+  "outputs": [
+    "Gc_kg_m2_s",
+    "Pc_Pa"
+  ],
+  "target_transforms": [
+    "log(Gc)",
+    "logit(Pc/P0)"
+  ],
+  "architecture": [
+    6,
+    64,
+    64,
+    2
+  ],
+  "activation": "Tanh",
+  "parameter_count": 4738,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "max_epochs": 1000,
+  "patience": 80,
+  "use_cuda": true,
+  "scaler_fit_scope": "train_only",
+  "model_selection_scope": "validation_only",
+  "holdouts": [],
+  "counts": {
+    "train": 8400,
+    "validation": 1800,
+    "test": 1800
+  },
+  "optimizer": "Adam",
+  "loss": "MSE on standardized transformed targets",
+  "shuffle": true,
+  "lr_scheduler": null,
+  "checkpoint_selection": "Minimum validation standardized-target MSE",
+  "target_scaler_fit": "BP-E1 train only"
+}
