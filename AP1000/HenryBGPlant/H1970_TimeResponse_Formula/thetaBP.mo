@@ -1,5 +1,5 @@
 within HenryBGPlant.H1970_TimeResponse_Formula;
-function thetaBP "BP_product with residual superheat 1/e, evaluated anew at each Pc"
+function thetaBP "Bubble growth timescale at each trial pressure with the 1/e residual superheat criterion"
   import IF97 = Modelica.Media.Water.IF97_Utilities;
   input Real T0;
   input Real Pm;

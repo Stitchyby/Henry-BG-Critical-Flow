@@ -1,5 +1,5 @@
 within HenryBGPlant.H1970_TimeResponse_Formula;
-model AdaptiveH1Break "AP1000 fluid-port break using only the physical formula"
+model AdaptiveH1Break "AP1000 break component using the Henry-BG equations"
   import Modelica.Units.SI;
   replaceable package Medium = Modelica.Media.Water.StandardWater
     annotation (choicesAllMatching=true);
@@ -38,7 +38,7 @@ model AdaptiveH1Break "AP1000 fluid-port break using only the physical formula"
     "Uncorrected break mass flow before Cd scaling and the constant offset";
   SI.MassFlowRate m_break;
   Real inputClamped;
-  TrialInfo bp "BP-E1 diagnostics, zero outside flashing regimes";
+  TrialInfo bp "Henry-BG diagnostics, zero outside flashing regimes";
 equation
   p_up_raw = port_b.p;
   h_up_raw = inStream(port_b.h_outflow);
@@ -62,7 +62,7 @@ equation
   port_b.C_outflow = zeros(Medium.nC);
 
   annotation(defaultComponentName="formulaBreak",
-    Documentation(info="<html><p>Pure-formula counterpart of the B1 MLP break.
+    Documentation(info="<html><p>The break component evaluates the Henry-BG equations directly.
 The fluid interface and discharge logic are intentionally identical so CPU
 timings compare the physical solver with the neural surrogate.</p></html>"));
 end AdaptiveH1Break;

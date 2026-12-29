@@ -1,5 +1,5 @@
 within HenryBGPlant.H1970_TimeResponse_Formula;
-block AdaptiveH1MassFlux "Fluid-port-free pure-formula calculation block"
+block AdaptiveH1MassFlux "Henry-BG calculation block without fluid ports"
   import Modelica.Units.SI;
   Modelica.Blocks.Interfaces.RealInput p_up(unit="Pa");
   Modelica.Blocks.Interfaces.RealInput h_up(unit="J/kg");
@@ -18,7 +18,7 @@ block AdaptiveH1MassFlux "Fluid-port-free pure-formula calculation block"
   parameter Boolean limitInputs=true;
   SI.Pressure pFormula;
   SI.SpecificEnthalpy hFormula;
-  TrialInfo bp "BP-E1 diagnostics, zero outside flashing regimes";
+  TrialInfo bp "Henry-BG diagnostics, zero outside flashing regimes";
 equation
   pFormula = noEvent(if limitInputs then min(16e6,max(5e6,p_up)) else p_up);
   hFormula = noEvent(if limitInputs then min(1649665.3078723219,

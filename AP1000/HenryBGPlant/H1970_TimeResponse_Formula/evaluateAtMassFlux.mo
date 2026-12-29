@@ -118,7 +118,7 @@ algorithm
   end if;
   (vlStart,vgStart,sfStart,sgStart,muLStart,muGStart) := saturationData(pStart,false);
   tdev := Ldev/(vlStart*G);
-  // Keep the original pressure grid and first critical-pressure bracket.
+  // Scan the pressure grid for a bracket of the critical pressure.
   bracketFound := false;
   pcA := pcLo;
   (okA,rA,xA,vlA,vgA,phiA) := criticalTerms(s0,v0,G,pcA,diameter,Ldev,T0,pStart,tdev);

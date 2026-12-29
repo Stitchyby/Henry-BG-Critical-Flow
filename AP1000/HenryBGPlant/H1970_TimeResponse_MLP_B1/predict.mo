@@ -1,5 +1,5 @@
 within HenryBGPlant.H1970_TimeResponse_MLP_B1;
-function predict "Predict H1 choked critical mass flux and critical pressure"
+function predict "Predict critical mass flux and pressure with the Henry-BG surrogate"
   import Modelica.Units.SI;
 
   input SI.Pressure P0 "Upstream absolute pressure";
@@ -11,13 +11,13 @@ function predict "Predict H1 choked critical mass flux and critical pressure"
   input SI.Pressure pDown = 101325;
   input Boolean enabled = true;
 
-  output Real Gc(unit="kg/(m2.s)") "H1 critical mass flux";
-  output SI.Pressure Pc "H1 critical pressure";
+  output Real Gc(unit="kg/(m2.s)") "Predicted critical mass flux";
+  output SI.Pressure Pc "Predicted critical pressure";
   output Real insideTrainingBox(min=0, max=1)
     "1 only inside the axis-aligned feature bounds of the training split";
 
 protected
-  Real u[Data.nInput] "Engineering features in the frozen training order";
+  Real u[Data.nInput] "Engineering features in the training order";
   Real z[Data.nInput] "Standardized features";
   Real hidden1[Data.nHidden1];
   Real hidden2[Data.nHidden2];
@@ -33,11 +33,11 @@ algorithm
     insideTrainingBox := 0;
     return;
   end if;
-  assert(P0 > 0, "H1 MLP requires P0 > 0 Pa");
-  assert(D > 0, "H1 MLP requires D > 0 m");
-  assert(L >= 0, "H1 MLP requires L >= 0 m");
-  assert(K_entry >= 0, "H1 MLP requires K_entry >= 0");
-  assert(epsilon >= 0, "H1 MLP requires epsilon >= 0 m");
+  assert(P0 > 0, "Henry-BG surrogate requires P0 > 0 Pa");
+  assert(D > 0, "Henry-BG surrogate requires D > 0 m");
+  assert(L >= 0, "Henry-BG surrogate requires L >= 0 m");
+  assert(K_entry >= 0, "Henry-BG surrogate requires K_entry >= 0");
+  assert(epsilon >= 0, "Henry-BG surrogate requires epsilon >= 0 m");
 
   u := {P0, h0, D, L, K_entry, epsilon};
   insideTrainingBox := 1;
@@ -73,7 +73,7 @@ algorithm
     transformedOutput[k] := scaledOutput[k]*Data.targetScale[k] + Data.targetMean[k];
   end for;
 
-  // Match the frozen Python inverse transforms while protecting exp from overflow.
+  // Match the Python inverse transforms while protecting exp from overflow.
   Gc := noEvent(exp(min(20, max(-20, transformedOutput[1]))));
   boundedLogit := noEvent(min(50, max(-50, transformedOutput[2])));
   Pc := noEvent(P0/(1 + exp(-boundedLogit)));

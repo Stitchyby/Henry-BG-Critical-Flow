@@ -1,5 +1,5 @@
 within HenryBGPlant.H1970_TimeResponse_Formula;
-record TrialInfo "BP-E1 diagnostics for a converged flashing root"
+record TrialInfo "Henry-BG diagnostics for a converged flashing root"
   Modelica.Units.SI.Pressure pStart;
   Modelica.Units.SI.Pressure Pm;
   Modelica.Units.SI.Length Ldev;

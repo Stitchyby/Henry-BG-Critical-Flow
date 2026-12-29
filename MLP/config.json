@@ -1,6 +1,6 @@
 {
-  "model_version": "BP_E1_MLP_A_train_20261218",
-  "reference_model_version": "BP_product_efold_20261217",
+  "model_version": "Henry-BG-MLP",
+  "reference_model_version": "Henry-BG",
   "seed": 20261101,
   "external_engineering_inputs": [
     "P0_Pa",
@@ -52,5 +52,5 @@
   "shuffle": true,
   "lr_scheduler": null,
   "checkpoint_selection": "Minimum validation standardized-target MSE",
-  "target_scaler_fit": "BP-E1 train only"
+  "target_scaler_fit": "training split only"
 }

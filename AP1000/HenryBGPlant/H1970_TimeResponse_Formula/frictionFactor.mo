@@ -1,5 +1,5 @@
 within HenryBGPlant.H1970_TimeResponse_Formula;
-function frictionFactor "Darcy factor with the frozen Colebrook transition rule"
+function frictionFactor "Darcy factor with the Colebrook transition rule"
   input Real Re;
   input Real relativeRoughness;
   output Real f;

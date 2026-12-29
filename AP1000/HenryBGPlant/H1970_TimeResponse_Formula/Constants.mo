@@ -1,10 +1,10 @@
 within HenryBGPlant.H1970_TimeResponse_Formula;
-package Constants "Frozen numerical and physical constants"
+package Constants "Numerical and physical constants"
   extends Modelica.Icons.Package;
 
   constant Real B_Henry=0.0523;
   constant Real onsetFactor=0.95;
-  constant Real C_BP=20.273570952286192 "Frozen BP_product coefficient";
+  constant Real C_BP=20.273570952286192 "Henry-BG bubble growth coefficient";
   constant Real N0(unit="1/m3")=82702000266.59064 "Equivalent to C_BP, already included in Theta_BP";
   constant Real qBP=exp(-1.0) "Remaining superheat fraction";
   constant Real pMin=700;

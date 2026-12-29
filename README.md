@@ -22,7 +22,7 @@ The solver reads three synthetic cases and creates `flow.csv` in the current dir
 
 Each row requires `P0_Pa` (absolute upstream pressure), `T0_K` (liquid temperature), `D_m` (diameter), `L_m` (length), `K_entry` (dimensionless entrance loss) and `epsilon_m` (roughness). Optional columns are `Pb_Pa` (default 101325 Pa), `proposal_index` and `saturated` (1 for an explicitly saturated liquid at its IF97 saturation temperature). Use SI units. The solver requires 700 Pa < Pb < P0 < 16.5 MPa.
 
-The solver rebuilds its IF97 property interpolation in memory. It uses the 1/e residual-superheat criterion, N₀ = 8.2702 × 10¹⁰ m⁻³ and 24-point axial quadrature. Check `accepted`, `solver_status` and `category` before using `Gc_kg_m2_s` or `Pc_Pa`. Rejected cases have blank predictions. The internal `m11` modules supply the hydraulic, property and root-search routines.
+The solver rebuilds its IF97 property interpolation in memory. It uses the 1/e residual-superheat criterion, N₀ = 8.2702 × 10¹⁰ m⁻³ and 24-point axial quadrature. Check `accepted`, `solver_status` and `category` before using `Gc_kg_m2_s` or `Pc_Pa`. Rejected cases have blank predictions. The internal `solver` modules supply the hydraulic, property and root-search routines.
 
 ## MLP · Sections 4 and 5.4
 
@@ -36,7 +36,7 @@ Use `proposal_index` to match the rows in `predictions.csv` and `flow.csv`. Comp
 
 The six required columns are `P0_Pa,h0_J_kg,D_m,L_m,K_entry,epsilon_m`. Use absolute pressure and specific enthalpy in J/kg. The training backpressure was 101325 Pa. The outputs are critical mass flux in kg/(m²·s) and critical pressure in Pa.
 
-`MLP/BP_E1_MLP_A.pt` contains the selected epoch 994 network and its scaling parameters. The two 64-unit tanh layers and output layer contain 4,738 fitted parameters. The same weights are stored as Modelica constants in `H1970_TimeResponse_MLP_B1/Data.mo`.
+`MLP/Henry_BG_MLP.pt` contains the selected epoch 994 network and its scaling parameters. The two 64-unit tanh layers and output layer contain 4,738 fitted parameters. The same weights are stored as Modelica constants in `H1970_TimeResponse_MLP_B1/Data.mo`.
 
 To retrain, run `python MLP/train.py /path/to/splits /path/to/new_run` with a new output directory. Provide `train.csv` (8,400 rows) and `validation.csv` (1,800 rows). The required header in order is
 

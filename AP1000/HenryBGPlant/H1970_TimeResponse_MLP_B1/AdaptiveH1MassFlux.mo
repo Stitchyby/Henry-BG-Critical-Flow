@@ -1,6 +1,6 @@
 within HenryBGPlant.H1970_TimeResponse_MLP_B1;
 block AdaptiveH1MassFlux
-  "Fluid-port-free Henry1970 + hydraulic-loss MLP calculation block"
+  "Henry-BG surrogate calculation block without fluid ports"
   import Modelica.Units.SI;
 
   Modelica.Blocks.Interfaces.RealInput p_up(unit="Pa")
@@ -11,10 +11,10 @@ block AdaptiveH1MassFlux
     annotation (Placement(transformation(extent={{-120,0},{-80,40}})));
 
   Modelica.Blocks.Interfaces.RealOutput Gc(unit="kg/(m2.s)")
-    "H1 critical mass flux"
+    "Predicted critical mass flux"
     annotation (Placement(transformation(extent={{100,65},{120,85}})));
   Modelica.Blocks.Interfaces.RealOutput Pc(unit="Pa")
-    "H1 critical pressure"
+    "Predicted critical pressure"
     annotation (Placement(transformation(extent={{100,30},{120,50}})));
   Modelica.Blocks.Interfaces.RealOutput insideTrainingBox
     "1 when all six internal features are inside the training bounding box"
@@ -43,7 +43,7 @@ equation
     Icon(graphics={
       Rectangle(extent={{-100,100},{100,-100}}, lineColor={0,110,75},
         fillColor={232,248,241}, fillPattern=FillPattern.Solid),
-      Text(extent={{-90,35},{90,-5}}, textString="TR-B1", textColor={0,110,75}),
+      Text(extent={{-90,35},{90,-5}}, textString="MLP", textColor={0,110,75}),
       Text(extent={{-90,-15},{90,-55}}, textString="G=%Gc", textColor={0,110,75})}),
-    Documentation(info="<html><p>Standalone numerical block for checking the frozen H1 MLP without fluid ports.</p></html>"));
+    Documentation(info="<html><p>Standalone Henry-BG surrogate for calculations without fluid ports.</p></html>"));
 end AdaptiveH1MassFlux;

@@ -159,7 +159,7 @@ package Data "Automatically exported immutable MLP parameters"
   constant Real b3[nOutput] = {-0.2012527734041214, -0.050515137612819672};
 
   annotation (Documentation(info="<html>
-<p>Generated from the BP-E1 MLP-A checkpoint (epoch 994); do not edit numerical values by hand.</p>
+<p>Parameters exported from the Henry-BG surrogate checkpoint at epoch 994.</p>
 <p>Feature order: P0, h0, D, L, K_entry, epsilon.</p>
 <p>Transformed outputs: log(Gc), logit(Pc/P0).</p>
 </html>"));

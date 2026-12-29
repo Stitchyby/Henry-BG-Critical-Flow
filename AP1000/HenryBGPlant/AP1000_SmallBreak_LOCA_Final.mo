@@ -357,15 +357,15 @@ package AP1000_SmallBreak_LOCA_Final
        parameter Medium.ThermodynamicState dew=Medium.setDewState(sat, 1) "";
        parameter Medium.SpecificEnthalpy h_lsat=bubble.h "";
        parameter Medium.SpecificEnthalpy h_vsat=dew.h "";
-      //cold break
+      // Cold-leg break geometry and discharge parameters
       parameter SI.Length D_break=0.0508*3
-        "Cold-leg break diameter used by the B1 time-response MLP";
+        "Cold-leg break diameter";
       parameter SI.Length L_break=0.1
-        "Effective hydraulic break length for the B1 surrogate";
+        "Effective hydraulic length of the break path";
       parameter Real K_break(min=0)=0.5
-        "Entrance/local loss coefficient for the B1 surrogate";
+        "Entrance loss coefficient of the break path";
       parameter SI.Length epsilon_break(min=0)=25e-6
-        "Absolute break-path roughness for the B1 surrogate";
+        "Absolute roughness of the break path";
       parameter Real Cd_break(min=0)=1.0
         "Additional discharge multiplier; unity avoids double-counting hydraulic losses";
       parameter SI.MassFlowRate m_flow_offset_break(min=0)=0
@@ -459,8 +459,6 @@ package AP1000_SmallBreak_LOCA_Final
       parameter Real ADS4_mass_frac=0.86
         "Common equivalent CMT mass-fraction threshold for ADS-4 actuation";
 
-      parameter SI.MassFlowRate ADS123_m_flow_nominal=20
-        "Legacy prescribed-flow capacity retained for result compatibility";
       parameter SI.Area Av_ADS123=2.25e-2
         "Total equivalent vaporizing-valve area for ADS-1/2/3";
       parameter SI.MassFlowRate m_flow_ADS123_valve_nominal=200
@@ -1720,7 +1718,7 @@ unused Reynolds and Schmidt calculations for low-density SBLOCA states.</p>
           extent={{5,-5},{-5,5}},
           rotation=180,
           origin={-88,-2})));
-    // Pressurizer spray system is kept physically present but forced closed for SBLOCA debugging.
+    // The pressurizer spray system remains connected but closed during this SBLOCA.
     // The closed block prevents the spray source from participating in the late-time nonlinear
     // pressure/enthalpy iterations while preserving a clear spray-system placeholder in the diagram.
     inner Fluid.System   system(
@@ -2428,7 +2426,7 @@ unused Reynolds and Schmidt calculations for low-density SBLOCA states.</p>
                                                         color={0,127,255}));
     connect(PressurizerHeader.port_1, res_toHeader.port_b)
       annotation (Line(points={{-74,-2},{-84.5,-2}}, color={0,127,255}));
-    // Pressurizer spray system closed for this SBLOCA debug configuration.
+    // Pressurizer spray is closed for this SBLOCA.
     connect(PressurizerHeader.port_2, res_fromHeader.port_a)
       annotation (Line(points={{-66,-2},{-47.5,-2}}, color={0,127,255}));
     connect(coreSubchannel.port_b, res_coreOutlet.port_a)

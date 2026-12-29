@@ -28,7 +28,7 @@ algorithm
     + a*((-2.720337 + b*(4.57586331 + b*(-3.18369245 + b*(1.1168348 + b*(-0.19268305 + b*(0.012913842))))))))))));
   // Industrial reference susceptibility, Eq. 25. Only the two upper
   // density intervals occur on the supported saturated liquid branch.
-  assert(d > 1.242236025, "Invalid saturated liquid density for BP-E1");
+  assert(d > 1.242236025, "Invalid saturated liquid density for Henry-BG");
   invRef := if d <= 1.863354037 then
     1.55225959906681 + d*(0.464621290821181 + d*(8.93237374861479 + d*(-11.0321960061126 + d*(6.1678099993336 + d*(-0.965458722086812)))))
     else 1.11999926419994 + d*(0.595748562571649 + d*(9.8895256507892 + d*(-10.325505114704 + d*(4.66861294457414 + d*(-0.503243546373828)))));

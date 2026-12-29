@@ -35,7 +35,7 @@ python Henry_BG/henry_bg.py Henry_BG/inlet_example.csv flow.csv
 
 求解器在内存中重建 IF97 物性插值表，以剩余过热度降至初始值的 1/e 为判据，取有效气泡数密度 N₀ = 8.2702 × 10¹⁰ m⁻³，并采用 24 点轴向数值积分。
 
-使用临界质量通量 `Gc_kg_m2_s` 和临界压力 `Pc_Pa` 前，请检查 `accepted`、`solver_status` 和 `category`。未通过验收的工况，其预测值留空。内部模块 `m11` 负责水力计算、物性计算和数值求根。
+使用临界质量通量 `Gc_kg_m2_s` 和临界压力 `Pc_Pa` 前，请检查 `accepted`、`solver_status` 和 `category`。未通过验收的工况，其预测值留空。内部模块 `solver` 负责水力计算、物性计算和数值求根。
 
 ## MLP 代理模型（论文第 4 节和第 5.4 节）
 
@@ -51,7 +51,7 @@ python MLP/predict.py MLP/features_example.csv predictions.csv
 
 输入文件需包含六列 `P0_Pa,h0_J_kg,D_m,L_m,K_entry,epsilon_m`。压力采用绝对压力，比焓 `h0_J_kg` 的单位为 J/kg。训练时的背压为 101325 Pa。模型输出临界质量通量（kg/(m²·s)）和临界压力（Pa）。
 
-`MLP/BP_E1_MLP_A.pt` 保存了训练至第 994 轮时选定的网络及其标准化参数。网络包含两个各有 64 个神经元的 tanh 隐藏层和一个输出层，共有 4,738 个拟合参数。相同的权重也以 Modelica 常量形式保存在 `H1970_TimeResponse_MLP_B1/Data.mo` 中。
+`MLP/Henry_BG_MLP.pt` 保存了训练至第 994 轮时选定的网络及其标准化参数。网络包含两个各有 64 个神经元的 tanh 隐藏层和一个输出层，共有 4,738 个拟合参数。相同的权重也以 Modelica 常量形式保存在 `H1970_TimeResponse_MLP_B1/Data.mo` 中。
 
 ### 重新训练
 

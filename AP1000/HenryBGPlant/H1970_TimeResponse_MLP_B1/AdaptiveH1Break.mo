@@ -1,6 +1,6 @@
 within HenryBGPlant.H1970_TimeResponse_MLP_B1;
 model AdaptiveH1Break
-  "AP1000 fluid-port break component using the frozen raw-input MLP-A (B1 package name retained)"
+  "AP1000 break component using the Henry-BG neural network surrogate"
   import Modelica.Units.SI;
 
   replaceable package Medium = Modelica.Media.Water.StandardWater
@@ -23,7 +23,7 @@ model AdaptiveH1Break
   parameter SI.Length epsilon(min=0)=25e-6
     "Absolute roughness; TRANSFORM standard pipe default";
   parameter Real Cd(min=0)=1.0
-    "Additional discharge coefficient; default 1 because H1 already includes hydraulic loss";
+    "Additional discharge coefficient, unity by default to avoid double-counting hydraulic losses";
   parameter SI.MassFlowRate m_flow_offset(min=0)=0
     "Constant mass-flow reduction applied after the discharge multiplier";
   parameter SI.Pressure p_down=101325 "Environment/backpressure";
@@ -44,8 +44,8 @@ model AdaptiveH1Break
   SI.Length lengthMLP;
   Real K_entryMLP;
   SI.Length epsilonMLP;
-  Real Gc(unit="kg/(m2.s)") "MLP-predicted time-response B1 critical mass flux";
-  SI.Pressure Pc "MLP-predicted time-response B1 critical pressure";
+  Real Gc(unit="kg/(m2.s)") "MLP-predicted critical mass flux";
+  SI.Pressure Pc "MLP-predicted critical pressure";
   Real insideTrainingBox(min=0, max=1);
   Real chokedFlag(min=0, max=1);
   Real unsupportedSubcritical(min=0, max=1);
@@ -184,7 +184,7 @@ The fluid-port flow is max(0, Cd*m_break_raw - m_flow_offset), allowing an optio
 constant flow reduction without producing reverse break flow.</p>
 <p>The model does not invent a closure for Pc&lt;p_down&lt;p_up. In that unsupported
 region it sets mass flow to zero and raises <code>unsupportedSubcritical</code>.</p>
-<p><code>inputClamped</code> must be monitored in AP1000 runs because the frozen
+<p><code>inputClamped</code> must be monitored in AP1000 runs because the
 training pressure range starts at 5 MPa.</p>
 </html>"));
 end AdaptiveH1Break;

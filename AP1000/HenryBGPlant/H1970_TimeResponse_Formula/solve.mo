@@ -1,5 +1,5 @@
 within HenryBGPlant.H1970_TimeResponse_Formula;
-function solve "First validated internal root, then first inlet root, otherwise original liquid fallback"
+function solve "Check internal flashing, then inlet flashing, with a liquid fallback"
   input Modelica.Units.SI.Pressure p0;
   input Modelica.Units.SI.SpecificEnthalpy h0;
   input Modelica.Units.SI.Length diameter;
@@ -12,7 +12,7 @@ function solve "First validated internal root, then first inlet root, otherwise 
   output Real Gc(unit="kg/(m2.s)");
   output Modelica.Units.SI.Pressure Pc;
   output Real l_n_over_L;
-  output Real regime "0 failed, 1 internal flash, 2 original liquid fallback, 3 inlet-truncated flash";
+  output Real regime "0 failed, 1 internal flash, 2 liquid fallback, 3 inlet-truncated flash";
   output Real solverValid "0 failed, 1 valid";
   output TrialInfo info;
 protected
@@ -156,7 +156,7 @@ algorithm
   end for;
 
   // Branch B is independent of the l_n=0 onset equality. Internal search
-  // has finished, so its first validated inlet root can return immediately.
+  // has finished, so an admissible inlet solution can be returned.
   (T0,s0,v0,mu0) := inletData(p0,h0);
   Pn := Constants.onsetFactor*Medium.saturationPressure(T0);
   if p0 > Pn and p0 > max(pDown*1.000001,701) then
